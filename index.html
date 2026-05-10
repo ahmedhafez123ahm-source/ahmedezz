@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GU Club</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="loginScreen" class="login-screen">
+      <section class="login-panel">
+        <div class="brand-mark">GU</div>
+        <h1>GU Club</h1>
+        <p>Galala is our ground, where champions are found</p>
+        <p>In Galala we train, through sweat and gain</p>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            Manager Username
+            <input id="username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            Manager Password
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+      </section>
+    </main>
+
+    <main id="appScreen" class="app-screen hidden">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Manager Dashboard</span>
+          <h1>GU Club</h1>
+          <p>Logged in: <strong id="currentManager">Manager</strong></p>
+          <p>In Galala we train, through sweat and gain</p>
+        </div>
+        <div class="topbar-stats" aria-label="Club summary">
+          <span><strong id="branchCount">4</strong> Branches</span>
+          <span><strong id="memberCount">20</strong> Members</span>
+          <span><strong id="sportCount">16</strong> Sports</span>
+          <span><strong id="teamCount">11</strong> Teams</span>
+          <span><strong id="bookingCount">0</strong> Bookings</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Main views">
+        <button class="tab active" data-tab="club">Club</button>
+        <button class="tab" data-tab="branches">Branches</button>
+        <button class="tab" data-tab="members">Members</button>
+        <button class="tab" data-tab="sports">Sports</button>
+        <button class="tab" data-tab="teams">Teams</button>
+        <button class="tab" data-tab="bookings">Bookings</button>
+        <button class="tab" data-tab="gymSchedule">Gym Schedule</button>
+        <button class="tab" data-tab="subscriptions">Subscriptions</button>
+        <button class="tab" data-tab="competitions">Matches</button>
+        <button class="tab" data-tab="payments">Payments</button>
+        <button class="tab" data-tab="reports">Reports</button>
+        <button class="tab" data-tab="evaluations">Evaluations</button>
+      </nav>
+
+      <section id="club" class="view active">
+        <div class="toolbar">
+          <button id="sortClubs">Sort Clubs by Name</button>
+          <button id="searchClub">Search Club by Name</button>
+          <button id="showAllClubs">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Manager</th>
+              <th>Responsible Branches</th>
+              <th>Club</th>
+            </tr>
+          </thead>
+          <tbody id="clubRows"></tbody>
+        </table>
+      </section>
+
+      <section id="branches" class="view">
+        <div class="toolbar">
+          <button id="addBranch">Add Branch</button>
+          <button id="searchBranch">Search Branch</button>
+          <button id="showAllBranches">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Manager</th>
+              <th>Location</th>
+              <th>Sports</th>
+              <th>Signed Teams</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="branchRows"></tbody>
+        </table>
+        <div id="branchDetails" class="detail-panel">
+          <h3>Branch Details</h3>
+          <p>Search for a branch, then click the branch name to show only that branch's details.</p>
+        </div>
+      </section>
+
+      <section id="members" class="view">
+        <div class="toolbar">
+          <button id="addMember">Add Member</button>
+          <button id="sortMembers">Sort Members by ID</button>
+          <button id="searchMember">Search Member by ID</button>
+          <button id="showAllMembers">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Number of Children</th>
+              <th>Signed Teams</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+      </section>
+
+      <section id="sports" class="view">
+        <div class="toolbar">
+          <button id="addSport">Add Sport</button>
+          <button id="sortSports">Sort Sports by Name</button>
+          <button id="searchSport">Search Sport</button>
+          <button id="showAllSports">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Number of Teams</th>
+              <th>Signed Teams</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sportRows"></tbody>
+        </table>
+      </section>
+
+      <section id="teams" class="view">
+        <div class="toolbar">
+          <button id="addTeam">Add Team</button>
+          <button id="sortTeams">Sort Teams by Name</button>
+          <button id="searchTeam">Search Team</button>
+          <button id="showAllTeams">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Team</th>
+              <th>Sport</th>
+              <th>Branch</th>
+              <th>Signed Members</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="teamRows"></tbody>
+        </table>
+      </section>
+
+      <section id="bookings" class="view booking-view">
+        <div class="booking-hero">
+          <div>
+            <span class="eyebrow">Student Activities Courts</span>
+            <h2>Book a Match</h2>
+            <p>Reserve courts with clear match durations and time-slot availability.</p>
+          </div>
+          <div class="booking-badges">
+            <span>Football 60 / 90 / 120 min</span>
+            <span>Basketball 60 / 90 min</span>
+            <span>Padel 60 min</span>
+            <span>Volleyball 60 / 90 min</span>
+            <span>Tennis 60 / 120 min</span>
+            <span>Squash 60 min</span>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <form id="bookingForm" class="booking-form">
+            <label>
+              Sport
+              <select id="bookingSport" required>
+                <option value="Football">Football</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Padel">Padel</option>
+                <option value="Volleyball">Volleyball</option>
+                <option value="Tennis">Tennis</option>
+                <option value="Squash">Squash</option>
+              </select>
+            </label>
+            <label>
+              Match Date
+              <input id="bookingDate" type="date" required />
+            </label>
+            <label>
+              Start Time
+              <select id="bookingStartTime" required></select>
+            </label>
+            <label>
+              Match Duration
+              <select id="bookingDuration" required></select>
+            </label>
+            <label>
+              Court Type
+              <select id="bookingCourt" required></select>
+            </label>
+            <label>
+              Booked By
+              <select id="bookingOwnerType" required>
+                <option value="Member">Member</option>
+                <option value="Team">Team</option>
+              </select>
+            </label>
+            <label>
+              Member or Team
+              <select id="bookingOwner" required></select>
+            </label>
+            <button type="submit">Confirm Booking</button>
+          </form>
+
+          <div class="schedule-panel">
+            <div class="schedule-header">
+              <div>
+                <h3>Available and Reserved Slots</h3>
+                <p id="scheduleLabel">Select a sport, date, and court.</p>
+              </div>
+              <div class="legend">
+                <span class="legend-available">Available</span>
+                <span class="legend-reserved">Reserved</span>
+              </div>
+            </div>
+            <div id="scheduleSlots" class="schedule-slots"></div>
+          </div>
+        </div>
+
+        <div class="upcoming-panel">
+          <div class="panel-title-row">
+            <h3>Upcoming Matches</h3>
+            <div class="panel-actions">
+              <button id="searchBooking" type="button">Search Booking</button>
+              <button id="showAllBookings" type="button">Show All</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Sport</th>
+                <th>Date</th>
+                <th>Start</th>
+                <th>Duration</th>
+                <th>Court</th>
+                <th>Booked By</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="gymSchedule" class="view">
+        <div class="toolbar">
+          <button id="addGymSchedule">Add Gym Schedule</button>
+          <button id="searchGymSchedule">Search Gym Schedule</button>
+          <button id="showAllGymSchedule">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Sport</th>
+              <th>Group</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="gymScheduleRows"></tbody>
+        </table>
+      </section>
+
+      <section id="subscriptions" class="view">
+        <div class="toolbar">
+          <button id="addSubscription">Add Subscription</button>
+          <button id="searchSubscription">Search Subscription</button>
+          <button id="showAllSubscriptions">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Owner</th>
+              <th>Sport</th>
+              <th>Plan</th>
+              <th>Period</th>
+              <th>Price</th>
+              <th>Renewal Date</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subscriptionRows"></tbody>
+        </table>
+      </section>
+
+      <section id="competitions" class="view">
+        <div class="toolbar">
+          <button id="addCompetition">Add Match or Tournament</button>
+          <button id="searchCompetition">Search Match or Tournament</button>
+          <button id="showAllCompetitions">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Sport</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="competitionRows"></tbody>
+        </table>
+      </section>
+
+      <section id="payments" class="view">
+        <div class="toolbar">
+          <button id="addPayment">Add Payment</button>
+          <button id="searchPayment">Search Payment</button>
+          <button id="showAllPayments">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Owner</th>
+              <th>Item</th>
+              <th>Amount</th>
+              <th>Due Date</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="paymentRows"></tbody>
+        </table>
+      </section>
+
+      <section id="reports" class="view">
+        <div class="toolbar">
+          <button id="addReport">Add Report</button>
+          <button id="searchReport">Search Report</button>
+          <button id="showAllReports">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+              <th>Insight</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows"></tbody>
+        </table>
+      </section>
+
+      <section id="evaluations" class="view">
+        <div class="toolbar">
+          <button id="addEvaluation">Add Evaluation</button>
+          <button id="searchEvaluation">Search Evaluation</button>
+          <button id="showAllEvaluations">Show All</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Player or Team</th>
+              <th>Sport</th>
+              <th>Score</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="evaluationRows"></tbody>
+        </table>
+      </section>
+
+      <output id="messageBox" class="sr-only">Welcome to GU Club Manager.</output>
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog id="formDialog">
+      <form id="dialogForm" method="dialog">
+        <h2 id="dialogTitle"></h2>
+        <div id="dialogFields" class="dialog-fields"></div>
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="cancelDialog">Cancel</button>
+          <button value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirmDialog" class="confirm-dialog">
+      <form id="confirmForm" method="dialog">
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <p id="confirmMessage"></p>
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="cancelConfirm">Cancel</button>
+          <button value="confirm" type="submit" id="confirmAction" class="danger-button">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
